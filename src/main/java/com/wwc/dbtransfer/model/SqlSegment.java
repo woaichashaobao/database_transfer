@@ -15,6 +15,7 @@ public class SqlSegment {
     private final String tag;
     private final String originalSql;
     private String convertedSql;
+    private String failureReason;
 
     public SqlSegment(String id, String tag, String originalSql) {
         this.id = id;
@@ -27,4 +28,6 @@ public class SqlSegment {
     public String getOriginalSql() { return originalSql; }
     public String getConvertedSql() { return convertedSql; }
     public void setConvertedSql(String convertedSql) { this.convertedSql = convertedSql; }
+    public String getFailureReason() { return failureReason; }
+    public void setFailureReason(String failureReason) { this.failureReason = failureReason; }
 }

@@ -69,6 +69,7 @@ public class RuleConfigLoader {
     public Set<String> getKeywords(DatabaseType target) { return keywordSets.getOrDefault(target, Collections.emptySet()); }
 
     public String mapDataType(DatabaseType source, DatabaseType target, String sourceType) {
+        if (sourceType == null) return null;
         DataTypeRule rule = dataTypeRules.get(source);
         if (rule == null) return null;
         Map<String, String> sub = rule.getMappings() == null ? null : rule.getMappings().get("to-" + target.name().toLowerCase());
@@ -77,6 +78,7 @@ public class RuleConfigLoader {
     }
 
     public String mapFunction(DatabaseType source, DatabaseType target, String sourceFunc) {
+        if (sourceFunc == null) return null;
         FunctionRule rule = functionRules.get(source);
         if (rule == null) return null;
         Map<String, String> sub = rule.getMappings() == null ? null : rule.getMappings().get("to-" + target.name().toLowerCase());

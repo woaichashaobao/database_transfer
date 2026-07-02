@@ -26,5 +26,6 @@ class SqlConverterTest {
         SqlSegment seg = new SqlSegment("bad", "select", "SELECT FROM @@@@");
         SqlSegment.SegStatus st = converter.convertSegment(seg, DatabaseType.MYSQL, DatabaseType.POSTGRESQL);
         assertThat(st).isEqualTo(SqlSegment.SegStatus.FAILED);
+        assertThat(seg.getConvertedSql()).isNull();
     }
 }

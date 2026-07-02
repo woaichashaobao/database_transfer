@@ -27,7 +27,11 @@ public final class SqlAstParser {
 
     /** 按目标库方言输出；openGauss 复用 postgresql 输出。 */
     public static String toSqlString(List<SQLStatement> stmts, DatabaseType db) {
-        String dbType = db == DatabaseType.OPENGAUSS ? "postgresql" : db.getDruidDbType();
-        return SQLUtils.toSQLString(stmts, DbType.valueOf(dbType)).trim();
+        try {
+            String dbType = db == DatabaseType.OPENGAUSS ? "postgresql" : db.getDruidDbType();
+            return SQLUtils.toSQLString(stmts, DbType.valueOf(dbType)).trim();
+        } catch (Exception e) {
+            throw new SqlParseException("SQL输出失败[" + db + "]: " + e.getMessage(), e);
+        }
     }
 }

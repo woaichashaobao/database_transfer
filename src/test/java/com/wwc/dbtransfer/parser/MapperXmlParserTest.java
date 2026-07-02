@@ -65,5 +65,16 @@ class MapperXmlParserTest {
         assertThat(out).contains("<insert id=\"insert\">INSERT INTO account(name) VALUES(#{name})</insert>");
         assertThat(out).contains("SELECT * FROM user");
     }
+    @Test
+    void rewrite_skips_segments_without_converted_sql_to_keep_dynamic_tags() throws Exception {
+        File f = new File("src/test/resources/mapper-samples/UserMapper.xml");
+        List<SqlSegment> segs = MapperXmlParser.parse(f);
+
+        String out = MapperXmlParser.rewrite(f, Collections.singletonList(segs.get(0)));
+
+        assertThat(out).contains("<where>");
+        assertThat(out).contains("</where>");
+        assertThat(out).contains("id = #{id}");
+    }
 
 }

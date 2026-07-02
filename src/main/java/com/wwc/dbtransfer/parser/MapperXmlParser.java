@@ -72,13 +72,15 @@ public final class MapperXmlParser {
         Document doc = parseDoc(xml);
         Element mapper = doc.getDocumentElement();
         for (SqlSegment segment : converted) {
+            if (segment.getConvertedSql() == null) {
+                continue;
+            }
             Element target = findSqlElement(mapper, segment);
             if (target != null) {
                 while (target.hasChildNodes()) {
                     target.removeChild(target.getFirstChild());
                 }
-                String sql = segment.getConvertedSql() == null ? segment.getOriginalSql() : segment.getConvertedSql();
-                target.appendChild(doc.createTextNode(sql));
+                target.appendChild(doc.createTextNode(segment.getConvertedSql()));
             }
         }
         return toXmlString(doc);

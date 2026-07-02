@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ public class TransferService {
     @Autowired private SqlConverter sqlConverter;
 
     public ConvertReport transfer(File input, File outputDir, DatabaseType source, DatabaseType target) {
+        validateOutputDirectory(input, outputDir);
         ConvertReport report = new ConvertReport();
         List<File> xmlFiles = new ArrayList<>();
         collectXml(input, xmlFiles);
@@ -32,14 +34,17 @@ public class TransferService {
             try {
                 List<SqlSegment> segs = MapperXmlParser.parse(xml);
                 ConvertResult result = new ConvertResult(xml.getName(), segs);
+                List<SqlSegment> successSegs = new ArrayList<>();
                 for (SqlSegment seg : segs) {
                     SqlSegment.SegStatus st = sqlConverter.convertSegment(seg, source, target);
-                    if (st == SqlSegment.SegStatus.FAILED) {
+                    if (st == SqlSegment.SegStatus.SUCCESS) {
+                        successSegs.add(seg);
+                    } else if (st == SqlSegment.SegStatus.FAILED) {
                         result.setStatus(ConvertResult.Status.FAILED);
                         result.setMessage("存在解析失败的SQL");
                     }
                 }
-                String outXml = MapperXmlParser.rewrite(xml, segs);
+                String outXml = MapperXmlParser.rewrite(xml, successSegs);
                 File outFile = new File(outputDir, xml.getName());
                 Files.write(outFile.toPath(), outXml.getBytes(StandardCharsets.UTF_8));
                 report.addResult(result);
@@ -51,6 +56,31 @@ public class TransferService {
             }
         }
         return report;
+    }
+
+    private void validateOutputDirectory(File input, File outputDir) {
+        try {
+            File canonicalInput = input.getCanonicalFile();
+            File canonicalOutput = outputDir.getCanonicalFile();
+            if (canonicalInput.equals(canonicalOutput)
+                    || isAncestor(canonicalOutput, canonicalInput)
+                    || isAncestor(canonicalInput, canonicalOutput)) {
+                throw new IllegalArgumentException("输出目录不能与输入路径相同或位于其下，避免覆盖源文件");
+            }
+        } catch (IOException e) {
+            throw new IllegalArgumentException("检查输入输出路径失败", e);
+        }
+    }
+
+    private boolean isAncestor(File possibleAncestor, File child) {
+        File current = child;
+        while (current != null) {
+            if (possibleAncestor.equals(current)) {
+                return true;
+            }
+            current = current.getParentFile();
+        }
+        return false;
     }
 
     private void collectXml(File f, List<File> out) {

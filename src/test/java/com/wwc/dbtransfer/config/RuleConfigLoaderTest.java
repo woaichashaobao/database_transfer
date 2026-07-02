@@ -28,4 +28,10 @@ class RuleConfigLoaderTest {
     void unknownType_returnsNull() {
         assertThat(loader.mapDataType(DatabaseType.MYSQL, DatabaseType.POSTGRESQL, "FOO_BAR")).isNull();
     }
+
+    @Test
+    void nullTypeAndFunction_returnNull() {
+        assertThat(loader.mapDataType(DatabaseType.MYSQL, DatabaseType.POSTGRESQL, null)).isNull();
+        assertThat(loader.mapFunction(DatabaseType.MYSQL, DatabaseType.ORACLE, null)).isNull();
+    }
 }

@@ -37,7 +37,7 @@ public class SqlConverter {
         try {
             SqlAstParser.parse(masked.getMasked(), source);
         } catch (SqlParseException e) {
-            seg.setConvertedSql(sql);
+            seg.setFailureReason(e.getMessage());
             return SqlSegment.SegStatus.FAILED;
         }
 

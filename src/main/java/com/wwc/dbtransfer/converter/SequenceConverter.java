@@ -3,6 +3,7 @@ package com.wwc.dbtransfer.converter;
 import com.wwc.dbtransfer.config.DatabaseType;
 import org.springframework.stereotype.Component;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -12,7 +13,7 @@ import java.util.regex.Pattern;
 @Component
 public class SequenceConverter {
 
-    private static final Pattern INT_AI = Pattern.compile("(?i)\\b(?:INT|INTEGER|BIGINT|SMALLINT|TINYINT)\\s+AUTO_INCREMENT");
+    private static final Pattern INT_AI = Pattern.compile("(?i)\\b(BIGINT|INT|INTEGER|SMALLINT|TINYINT)\\s+AUTO_INCREMENT\\b");
 
     public String convert(String sql, DatabaseType source, DatabaseType target) {
         if (source == target) return sql;
@@ -20,13 +21,24 @@ public class SequenceConverter {
         switch (target) {
             case POSTGRESQL:
             case OPENGAUSS:
-                return INT_AI.matcher(sql).replaceAll("SERIAL");
+                return convertAutoIncrementToSerial(sql);
             case DM:
-                return sql.replaceAll("(?i)AUTO_INCREMENT", "IDENTITY(1,1)");
+                return sql.replaceAll("(?i)\\bAUTO_INCREMENT\\b", "IDENTITY(1,1)");
             case ORACLE:
-                return sql.replaceAll("(?i)\\s+AUTO_INCREMENT", "");
+                return sql.replaceAll("(?i)\\s+\\bAUTO_INCREMENT\\b", "");
             default:
                 return sql;
         }
+    }
+
+    private String convertAutoIncrementToSerial(String sql) {
+        Matcher matcher = INT_AI.matcher(sql);
+        StringBuffer sb = new StringBuffer();
+        while (matcher.find()) {
+            String replacement = "BIGINT".equalsIgnoreCase(matcher.group(1)) ? "BIGSERIAL" : "SERIAL";
+            matcher.appendReplacement(sb, replacement);
+        }
+        matcher.appendTail(sb);
+        return sb.toString();
     }
 }
