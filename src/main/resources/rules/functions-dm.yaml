@@ -1,0 +1,13 @@
+database: dm
+mappings:
+  to-mysql:
+    NOW(): NOW()
+    NVL(a,b): IFNULL(a,b)
+  to-postgresql:
+    NOW(): CURRENT_TIMESTAMP
+    NVL(a,b): COALESCE(a,b)
+  to-oracle:
+    NOW(): SYSDATE
+    NVL(a,b): NVL(a,b)
+  to-opengauss:
+    NOW(): CURRENT_TIMESTAMP

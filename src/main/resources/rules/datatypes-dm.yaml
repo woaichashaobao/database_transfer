@@ -1,0 +1,19 @@
+database: dm
+mappings:
+  to-mysql:
+    INT: INT
+    BIGINT: BIGINT
+    TIMESTAMP: DATETIME
+    TEXT: TEXT
+    CLOB: TEXT
+  to-postgresql:
+    INT: INTEGER
+    TIMESTAMP: TIMESTAMP
+    TEXT: TEXT
+  to-oracle:
+    INT: NUMBER(10)
+    TIMESTAMP: DATE
+    CLOB: CLOB
+  to-opengauss:
+    INT: INTEGER
+    TIMESTAMP: TIMESTAMP

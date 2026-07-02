@@ -1,0 +1,18 @@
+database: opengauss
+mappings:
+  to-mysql:
+    INTEGER: INT
+    TIMESTAMP: DATETIME
+    TEXT: TEXT
+    SERIAL: INT AUTO_INCREMENT
+  to-postgresql:
+    INTEGER: INTEGER
+    TIMESTAMP: TIMESTAMP
+    SERIAL: SERIAL
+  to-oracle:
+    INTEGER: NUMBER(10)
+    TIMESTAMP: TIMESTAMP
+    TEXT: CLOB
+  to-dm:
+    INTEGER: INT
+    TIMESTAMP: TIMESTAMP

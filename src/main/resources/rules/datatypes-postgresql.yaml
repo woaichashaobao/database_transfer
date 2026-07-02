@@ -1,0 +1,21 @@
+database: postgresql
+mappings:
+  to-mysql:
+    INTEGER: INT
+    SMALLINT: SMALLINT
+    TIMESTAMP: DATETIME
+    SERIAL: INT AUTO_INCREMENT
+    TEXT: TEXT
+    CLOB: TEXT
+  to-oracle:
+    INTEGER: NUMBER(10)
+    TIMESTAMP: TIMESTAMP
+    TEXT: CLOB
+    SERIAL: NUMBER(10)
+  to-dm:
+    INTEGER: INT
+    TIMESTAMP: TIMESTAMP
+    TEXT: TEXT
+  to-opengauss:
+    INTEGER: INTEGER
+    TIMESTAMP: TIMESTAMP

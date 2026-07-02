@@ -1,5 +1,16 @@
 database: mysql
 mappings:
+  to-postgresql:
+    NOW(): CURRENT_TIMESTAMP
+    IFNULL(a,b): COALESCE(a,b)
+    DATE_FORMAT(d,f): TO_CHAR(d,f)
   to-oracle:
     NOW(): SYSDATE
     IFNULL(a,b): NVL(a,b)
+    DATE_FORMAT(d,f): TO_CHAR(d,f)
+  to-dm:
+    NOW(): NOW()
+    IFNULL(a,b): NVL(a,b)
+  to-opengauss:
+    NOW(): CURRENT_TIMESTAMP
+    IFNULL(a,b): COALESCE(a,b)

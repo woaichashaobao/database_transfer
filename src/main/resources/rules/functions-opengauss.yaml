@@ -1,0 +1,13 @@
+database: opengauss
+mappings:
+  to-mysql:
+    CURRENT_TIMESTAMP: NOW()
+    COALESCE(a,b): IFNULL(a,b)
+  to-postgresql:
+    CURRENT_TIMESTAMP: CURRENT_TIMESTAMP
+    COALESCE(a,b): COALESCE(a,b)
+  to-oracle:
+    CURRENT_TIMESTAMP: SYSDATE
+    COALESCE(a,b): NVL(a,b)
+  to-dm:
+    CURRENT_TIMESTAMP: NOW()
