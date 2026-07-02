@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.lang.reflect.Method;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
@@ -30,8 +31,28 @@ class MainAppTest {
     }
 
     @Test
-    void previewController_exposes_placeholder_open_method() {
-        PreviewController.open(new ConvertReport());
+    void preview_fxml_defines_file_selector_and_sql_compare_areas() throws Exception {
+        URL resource = MainApp.class.getResource("/fxml/preview.fxml");
+        assertThat(resource).isNotNull();
+        String fxml = readUtf8(resource);
+        assertThat(fxml).contains("fx:controller=\"com.wwc.dbtransfer.ui.PreviewController\"");
+        assertThat(fxml).contains("fx:id=\"fileSelector\"");
+        assertThat(fxml).contains("fx:id=\"originalArea\"");
+        assertThat(fxml).contains("fx:id=\"convertedArea\"");
+        assertThat(fxml).contains("onAction=\"#onFileChange\"");
+        assertThat(fxml).contains("原始 SQL");
+        assertThat(fxml).contains("转换后 SQL");
+    }
+
+    @Test
+    void previewController_exposes_open_init_and_file_change_methods() throws Exception {
+        Method open = PreviewController.class.getMethod("open", ConvertReport.class);
+        Method init = PreviewController.class.getMethod("init", ConvertReport.class);
+        Method onFileChange = PreviewController.class.getMethod("onFileChange");
+
+        assertThat(open).isNotNull();
+        assertThat(init).isNotNull();
+        assertThat(onFileChange).isNotNull();
     }
 
     private String readUtf8(URL resource) throws Exception {

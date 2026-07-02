@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.wwc.dbtransfer.ui.PreviewController" spacing="8" prefWidth="900" prefHeight="560">
+    <Label text="SQL 转换对比预览" style="-fx-font-size:16; -fx-font-weight:bold;"/>
+    <ComboBox fx:id="fileSelector" onAction="#onFileChange" prefWidth="300"/>
+    <HBox spacing="8" VBox.vgrow="ALWAYS">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="原始 SQL"/>
+            <TextArea fx:id="originalArea" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" wrapText="true"/>
+        </VBox>
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="转换后 SQL"/>
+            <TextArea fx:id="convertedArea" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" wrapText="true"/>
+        </VBox>
+    </HBox>
+</VBox>
