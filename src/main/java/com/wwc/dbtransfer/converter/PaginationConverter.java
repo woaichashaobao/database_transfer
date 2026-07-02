@@ -18,6 +18,7 @@ public class PaginationConverter {
     private static final Pattern ROWNUM = Pattern.compile("(?is)\\bWHERE\\s+ROWNUM\\s*<=\\s*(\\d+)");
 
     public String convert(String sql, DatabaseType source, DatabaseType target) {
+        if (sql == null || sql.isEmpty()) return sql;
         if (source == target) return sql;
         String result = sql;
 

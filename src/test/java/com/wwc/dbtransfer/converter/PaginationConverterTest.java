@@ -13,7 +13,8 @@ class PaginationConverterTest {
     void limit_offset_mysql_to_oracle() {
         String sql = "SELECT * FROM user LIMIT 10 OFFSET 20";
         String out = converter.convert(sql, DatabaseType.MYSQL, DatabaseType.ORACLE);
-        assertThat(out).contains("ROWNUM").doesNotContain("LIMIT");
+        assertThat(out).contains("ROWNUM").doesNotContain("LIMIT")
+                .contains("ROWNUM <= 30").contains("rn > 20");
     }
 
     @Test
