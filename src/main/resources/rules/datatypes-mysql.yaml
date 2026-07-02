@@ -1,0 +1,8 @@
+database: mysql
+mappings:
+  to-postgresql:
+    TINYINT: SMALLINT
+    INT: INTEGER
+    BIGINT: BIGINT
+    DATETIME: TIMESTAMP
+    TEXT: TEXT

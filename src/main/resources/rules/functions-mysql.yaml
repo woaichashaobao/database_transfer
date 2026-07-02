@@ -1,0 +1,5 @@
+database: mysql
+mappings:
+  to-oracle:
+    NOW(): SYSDATE
+    IFNULL(a,b): NVL(a,b)

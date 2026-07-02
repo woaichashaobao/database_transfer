@@ -1,0 +1,6 @@
+keywords:
+  mysql: [ADD, ALL, ALTER, DESC, LIMIT]
+  postgresql: [ALL, ANALYSE, DESC, LIMIT, USER]
+  oracle: [ACCESS, ADD, DESC, DATE, LEVEL]
+  dm: [ADD, DESC, DATE, LIMIT]
+  opengauss: [ALL, ANALYSE, DESC, LIMIT, USER]
