@@ -70,26 +70,40 @@ public final class MapperXmlParser {
 
     public static String rewrite(File xml, List<SqlSegment> converted) throws Exception {
         Document doc = parseDoc(xml);
-        NodeList nodes = doc.getDocumentElement().getChildNodes();
-        int idx = 0;
-        for (int i = 0; i < nodes.getLength() && idx < converted.size(); i++) {
-            Node n = nodes.item(i);
-            if (n.getNodeType() == Node.ELEMENT_NODE && SQL_TAGS.contains(n.getNodeName())) {
-                while (n.hasChildNodes()) {
-                    n.removeChild(n.getFirstChild());
+        Element mapper = doc.getDocumentElement();
+        for (SqlSegment segment : converted) {
+            Element target = findSqlElement(mapper, segment);
+            if (target != null) {
+                while (target.hasChildNodes()) {
+                    target.removeChild(target.getFirstChild());
                 }
-                SqlSegment segment = converted.get(idx);
                 String sql = segment.getConvertedSql() == null ? segment.getOriginalSql() : segment.getConvertedSql();
-                n.appendChild(doc.createTextNode(sql));
-                idx++;
+                target.appendChild(doc.createTextNode(sql));
             }
         }
         return toXmlString(doc);
     }
 
+    private static Element findSqlElement(Element mapper, SqlSegment segment) {
+        NodeList nodes = mapper.getChildNodes();
+        for (int i = 0; i < nodes.getLength(); i++) {
+            Node n = nodes.item(i);
+            if (n.getNodeType() == Node.ELEMENT_NODE
+                    && segment.getTag().equals(n.getNodeName())
+                    && segment.getId().equals(((Element) n).getAttribute("id"))) {
+                return (Element) n;
+            }
+        }
+        return null;
+    }
+
     private static Document parseDoc(File xml) throws Exception {
         DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
         f.setNamespaceAware(false);
+        f.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        f.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+        f.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+        f.setExpandEntityReferences(false);
         DocumentBuilder b = f.newDocumentBuilder();
         return b.parse(xml);
     }
