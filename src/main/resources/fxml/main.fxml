@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.wwc.dbtransfer.ui.MainController" spacing="10" prefWidth="720" prefHeight="520">
+    <Label text="数据库 SQL 转换工具" style="-fx-font-size:18; -fx-font-weight:bold;"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="源数据库:" prefWidth="90"/>
+        <ComboBox fx:id="sourceDb" prefWidth="180"/>
+        <Label text="目标数据库:" prefWidth="90"/>
+        <ComboBox fx:id="targetDb" prefWidth="180"/>
+    </HBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="待转换:" prefWidth="90"/>
+        <TextField fx:id="inputPath" prefWidth="460"/>
+        <Button text="选择文件" onAction="#chooseFile"/>
+        <Button text="选择目录" onAction="#chooseDir"/>
+    </HBox>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="输出目录:" prefWidth="90"/>
+        <TextField fx:id="outputPath" prefWidth="460"/>
+        <Button text="选择目录" onAction="#chooseOutputDir"/>
+    </HBox>
+    <Button text="开始转换" onAction="#doConvert" style="-fx-font-size:14;"/>
+    <Label text="转换日志:" style="-fx-font-weight:bold;"/>
+    <TextArea fx:id="logArea" prefHeight="220"/>
+    <HBox spacing="10">
+        <Button text="预览对比" onAction="#showPreview"/>
+        <Button text="导出转换报告" onAction="#exportReport"/>
+    </HBox>
+</VBox>
