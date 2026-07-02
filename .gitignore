@@ -1,0 +1,7 @@
+
+# SDD 工作产物
+.superpowers/
+# 构建产物
+target/
+# IDE
+.idea/
